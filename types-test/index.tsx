@@ -43,4 +43,19 @@ const Full = () => {
   );
 };
 
-export { Minimal, Full };
+// Both fields are arrays of { offset, length }, as returned by Google.
+const Highlighted = () => (
+  <GooglePlacesAutocomplete
+    renderRow={({ structured_formatting: formatting }) => {
+      const main: number[] = formatting.main_text_matched_substrings.map(
+        ({ offset, length }) => offset + length,
+      );
+      const secondary: number[] = formatting.secondary_text_matched_substrings.map(
+        ({ offset, length }) => offset + length,
+      );
+      return <>{[...main, ...secondary].join()}</>;
+    }}
+  />
+);
+
+export { Minimal, Full, Highlighted };

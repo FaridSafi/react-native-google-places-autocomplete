@@ -266,9 +266,9 @@ interface Term {
 
 interface StructuredFormatting {
   main_text: string;
-  main_text_matched_substrings: Object[][];
+  main_text_matched_substrings: MatchedSubString[];
   secondary_text: string;
-  secondary_text_matched_substrings: Object[][];
+  secondary_text_matched_substrings: MatchedSubString[];
   terms: Term[];
   types: PlaceType[];
 }
